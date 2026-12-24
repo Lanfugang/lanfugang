@@ -4079,7 +4079,7 @@ window.renderStudent = function () {
   var pct = possible ? Math.min(100, Math.round(dayChecks.length / possible * 100)) : 0;
   maybeShowRankCelebration(date, reviewTasks, dayChecks);
 
-  var dateCard = S.studentTab === 'wall' ? '' :
+  var dateCard = (S.studentTab === 'wall' || S.studentTab === 'briefing') ? '' :
     '<div class="card tight"><div class="row"><span class="tiny muted">查看日期</span><input class="input grow" type="date" id="studentDate" value="' + esc(date) + '" style="min-height:38px;padding:5px 9px"></div></div>';
   /* 榜单条幅放在所有标签页共用位置，避免只有"打卡墙"才看得到 */
   var rankBanner = S.studentRankBanner ? rankBannerHtml(S.studentRankBanner.rows, S.studentRankBanner.date) : '';
@@ -4092,11 +4092,13 @@ window.renderStudent = function () {
     '<div class="seg student-tabs" style="margin:12px 0">' +
     '<button class="' + (S.studentTab === 'homework' ? 'on' : '') + '" data-act="student-tab" data-tab="homework">今日作业</button>' +
     '<button class="' + (S.studentTab === 'review' ? 'on' : '') + '" data-act="student-tab" data-tab="review">复习任务</button>' +
+    '<button class="' + (S.studentTab === 'briefing' ? 'on' : '') + '" data-act="student-tab" data-tab="briefing">时政简报</button>' +
     '<button class="' + (S.studentTab === 'wall' ? 'on' : '') + '" data-act="student-tab" data-tab="wall">班级打卡墙</button></div>' +
     dateCard;
   var pageEnd = '</div>';
   if (S.studentTab === 'homework') mount(head + renderHomework(date) + pageEnd);
   else if (S.studentTab === 'review') mount(head + renderReview() + pageEnd);
+  else if (S.studentTab === 'briefing') mount(head + studentBriefing() + pageEnd);
   else mount(head + renderWall(reviewTasks, dayChecks, active) + pageEnd);
   bindStudentDate('studentDate');
   bindStudentDate('studentDateWall');
@@ -4106,6 +4108,12 @@ function bindStudentDate(id) {
   if (el) el.onchange = function () {
     S.studentDate = this.value || todayStr(); S.studentActiveTaskKey = ''; refreshAll();
   };
+}
+function studentBriefing() {
+  return '<div class="card"><div class="card-title">' + icon('briefing', 18) + ' 时政简报<span class="sub">每日梳理 · 思政素材</span></div>' +
+    '<p class="small muted" style="margin:6px 0 10px">当日时政按中央会议政策讲话、经济与新质生产力、法治与基层治理、文化哲学与国际时政四个模块整理，附教材知识点与命题角度，可结合复习任务阅读。</p>' +
+    '<div class="row" style="margin-bottom:10px"><a class="btn ghost grow" href="shizheng/latest.html" target="_blank" rel="noopener">' + icon('link', 16) + ' 在新标签页打开简报</a></div>' +
+    '<iframe class="briefing-frame" src="shizheng/latest.html" title="时政简报" loading="lazy"></iframe></div>';
 }
 
 ACTIONS['select-student-class'] = async function (ds) {
@@ -4738,7 +4746,7 @@ window.renderTeacher = function () {
 };
 function teacherBriefing() {
   return '<div class="card"><div class="card-title">' + icon('briefing', 18) + ' 时政简报<span class="sub">每日梳理 · 思政命题素材</span></div>' +
-    '<p class="small muted" style="margin:6px 0 10px">最新一期：2026-12-23。简报按中央会议政策讲话、经济与新质生产力、法治与基层治理、文化哲学与国际时政四大模块整理，每条附教材知识点与命题角度，可直接用于备课与命题。</p>' +
+    '<p class="small muted" style="margin:6px 0 10px">简报按中央会议政策讲话、经济与新质生产力、法治与基层治理、文化哲学与国际时政四大模块整理，每条附教材知识点与命题角度，可直接用于备课与命题。</p>' +
     '<div class="row" style="margin-bottom:10px"><a class="btn ghost grow" href="shizheng/latest.html" target="_blank" rel="noopener">' + icon('link', 16) + ' 在新标签页打开简报</a></div>' +
     '<iframe class="briefing-frame" src="shizheng/latest.html" title="时政简报" loading="lazy"></iframe></div>';
 }
