@@ -347,6 +347,7 @@ textarea.input{min-height:96px;resize:vertical;line-height:1.6}
 .note-msg:last-child{border-bottom:0;padding-bottom:0}
 .note-msg:first-child{padding-top:0}
 .note-msg-text{margin-top:4px;background:#fff8e8;border:1px solid #ffe6b8;border-radius:9px;padding:7px 10px;font-size:13px;line-height:1.5;color:#7a5200}
+.briefing-frame{width:100%;height:calc(100vh - 200px);min-height:420px;border:1px solid var(--line);border-radius:12px;background:#f5f6f7;}
 @media(min-width:561px){.fab{right:calc(50% - 268px)}main{padding-left:18px;padding-right:18px}}
 </style>
 </head>
@@ -2833,7 +2834,8 @@ window.ICONS = {
   phone: '<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/>',
   wechat: '<path d="M9 3C4.6 3 1 6.1 1 10c0 2.2 1.2 4.2 3.1 5.5L3.5 18l2.8-1.2c.9.2 1.8.3 2.7.3h.7"/><path d="M23 15c0-3.1-3.1-5.6-7-5.6s-7 2.5-7 5.6 3.1 5.6 7 5.6c.8 0 1.6-.1 2.3-.3L22 21l-.5-2.4c1-1 1.5-2.2 1.5-3.6z"/><path d="M8 9h.01M13 14h.01M17 14h.01"/>',
   empty: '<path d="M3 7h18v13H3z"/><path d="M3 7l2-4h14l2 4"/><path d="M9 12h6"/>',
-  filter: '<path d="M3 5h18l-7 8v6l-4 2v-8z"/>'
+  filter: '<path d="M3 5h18l-7 8v6l-4 2v-8z"/>',
+  briefing: '<path d="M4 5h12v15H4z"/><path d="M16 8h4v12H7"/><path d="M8 9.5h5M8 13h5M8 16h3"/>'
 };
 window.icon = function (name, size) {
   var s = size || 20;
@@ -3277,7 +3279,7 @@ window.topbarHtml = function (title, sub, right) {
 };
 window.teacherNav = function (active) {
   var items = [
-    ['classes', '创建班级', 'users'], ['homework', '布置作业', 'book'], ['review', '复习任务', 'spark'], ['checkins', '打卡情况', 'chart']
+    ['classes', '创建班级', 'users'], ['homework', '布置作业', 'book'], ['review', '复习任务', 'spark'], ['briefing', '时政简报', 'briefing'], ['checkins', '打卡情况', 'chart']
   ];
   return '<nav class="tabbar">' + items.map(function (it) {
     return '<button data-act="tab" data-tab="' + it[0] + '" class="' + (active === it[0] ? 'on' : '') + '">' + icon(it[2], 21) + '<span>' + it[1] + '</span></button>';
@@ -4730,10 +4732,16 @@ function openCheckinConfirm(t, name, group) {
 window.renderTeacher = function () {
   var name = (S.user && (S.user.name || S.user.phone || S.user.email)) || '教师';
   var right = '<span class="role-pill">' + esc(String(name).slice(0, 8)) + '</span><button class="icon-btn" data-act="reload" title="刷新">' + icon('clock', 18) + '</button><button class="icon-btn" data-act="logout" title="退出">' + icon('logout', 18) + '</button>';
-  var body = S.tab === 'homework' ? teacherHomework() : S.tab === 'review' ? teacherReview() : S.tab === 'checkins' ? teacherCheckins() : teacherClasses();
+  var body = S.tab === 'homework' ? teacherHomework() : S.tab === 'review' ? teacherReview() : S.tab === 'briefing' ? teacherBriefing() : S.tab === 'checkins' ? teacherCheckins() : teacherClasses();
   mount(topbarHtml('班级学习计划', '教师工作台', right) + body + teacherNav(S.tab));
   bindTeacherInputs();
 };
+function teacherBriefing() {
+  return '<div class="card"><div class="card-title">' + icon('briefing', 18) + ' 时政简报<span class="sub">每日梳理 · 思政命题素材</span></div>' +
+    '<p class="small muted" style="margin:6px 0 10px">最新一期：2026-12-23。简报按中央会议政策讲话、经济与新质生产力、法治与基层治理、文化哲学与国际时政四大模块整理，每条附教材知识点与命题角度，可直接用于备课与命题。</p>' +
+    '<div class="row" style="margin-bottom:10px"><a class="btn ghost grow" href="shizheng/latest.html" target="_blank" rel="noopener">' + icon('link', 16) + ' 在新标签页打开简报</a></div>' +
+    '<iframe class="briefing-frame" src="shizheng/latest.html" title="时政简报" loading="lazy"></iframe></div>';
+}
 function bindTeacherInputs() {
   ['homeworkDate', 'checkDate'].forEach(function (id) {
     var el = document.getElementById(id);
