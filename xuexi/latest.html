@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日学习方法·第1期·费曼学习法｜高中政治高效运用</title>
+<style>
+  :root{
+    --ink:#1f2329; --sub:#646a73; --line:#e5e6eb; --bg:#f5f6f7; --card:#ffffff;
+    --teal:#0f766e; --teal-bg:#e6f4f2; --blue:#1f6feb; --blue-bg:#eaf2ff;
+    --green:#1a7f37; --green-bg:#eaf5ec; --orange:#b54708; --orange-bg:#fef3e6;
+    --purple:#6941c6; --purple-bg:#f2edfb; --red:#b42318; --red-bg:#fdecea;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    line-height:1.75;}
+  .wrap{max-width:900px;margin:0 auto;padding:22px 16px 60px;}
+
+  /* 页头 */
+  header.masthead{background:linear-gradient(135deg,#0b3b39,#0f766e 55%,#16897f);color:#fff;border-radius:18px;padding:26px 24px;margin-bottom:18px;position:relative;overflow:hidden;}
+  header.masthead::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.07);}
+  header.masthead .kicker{font-size:12.5px;letter-spacing:.14em;opacity:.85;margin-bottom:10px;}
+  header.masthead h1{margin:0 0 6px;font-size:26px;font-weight:800;line-height:1.35;}
+  header.masthead .en{font-size:13px;opacity:.8;margin:0 0 12px;letter-spacing:.04em;}
+  header.masthead .meta{margin:0;font-size:13px;opacity:.94;}
+  header.masthead .meta span{margin-right:14px;white-space:nowrap;}
+
+  .note{background:var(--teal-bg);border-left:4px solid var(--teal);border-radius:10px;padding:13px 16px;font-size:14px;color:#0b3b39;margin-bottom:20px;}
+
+  section.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:18px;}
+  h2{font-size:18px;margin:0 0 14px;padding-left:11px;border-left:4px solid var(--teal);line-height:1.2;}
+  h2 .num{display:inline-block;font-size:12px;color:var(--teal);background:var(--teal-bg);border-radius:6px;padding:2px 7px;margin-right:8px;vertical-align:2px;font-weight:700;}
+  h3{font-size:15.5px;margin:18px 0 8px;}
+  h3:first-child{margin-top:0;}
+  p{margin:0 0 12px;}
+  ul,ol{margin:0 0 12px;padding-left:22px;}
+  li{margin:5px 0;}
+  .muted{color:var(--sub);}
+  .small{font-size:13.5px;}
+  .tiny{font-size:12.5px;}
+
+  /* 方法名片 */
+  .method-name{font-size:30px;font-weight:800;letter-spacing:.02em;margin:0 0 6px;}
+  .method-name em{font-style:normal;color:var(--teal);}
+  .method-tagline{font-size:15.5px;color:var(--sub);margin:0 0 14px;}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;}
+  .pill{font-size:12.5px;border-radius:999px;padding:4px 12px;background:#f2f3f5;color:var(--sub);border:1px solid var(--line);}
+  .pill.hl{background:var(--teal-bg);color:var(--teal);border-color:#c7e6e1;font-weight:700;}
+
+  /* 理论来源 */
+  .scholar{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;background:#f7f8fa;border-radius:12px;margin-bottom:12px;}
+  .scholar .avatar{flex:0 0 44px;height:44px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;}
+  .scholar .who{font-weight:700;font-size:15px;}
+  .scholar .when{font-size:12.5px;color:var(--sub);}
+  .scholar p{margin:6px 0 0;font-size:14px;}
+  .cite{font-size:12.8px;color:var(--sub);border-left:3px solid var(--line);padding-left:10px;margin:10px 0 0;}
+
+  /* 四步流程 */
+  .steps{counter-reset:s;margin:0;padding:0;list-style:none;}
+  .steps li{position:relative;padding:0 0 16px 46px;counter-increment:s;}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;}
+  .steps li::after{content:"";position:absolute;left:15px;top:34px;bottom:2px;width:2px;background:var(--teal-bg);}
+  .steps li:last-child{padding-bottom:0;}
+  .steps li:last-child::after{display:none;}
+  .steps b{font-size:15px;}
+  .steps .time{font-size:12px;color:#fff;background:#9bd3cb;border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:1px;}
+  .steps .how{display:block;font-size:14px;color:#3d4450;margin-top:5px;}
+  .steps .out{display:block;font-size:13px;color:var(--teal);margin-top:5px;}
+
+  /* 为什么有效 */
+  .why{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+  .why div{background:#f7f8fa;border:1px solid var(--line);border-radius:12px;padding:13px 14px;font-size:13.5px;}
+  .why b{display:block;font-size:14px;margin-bottom:4px;color:var(--teal);}
+
+  /* 表格 */
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;}
+  thead th{background:#f2f3f5;text-align:left;padding:9px 11px;font-weight:700;border-bottom:1px solid var(--line);white-space:nowrap;}
+  tbody td{padding:10px 11px;border-bottom:1px solid var(--line);vertical-align:top;}
+  tbody tr:last-child td{border-bottom:none;}
+  td.k{font-weight:700;color:var(--teal);width:22%;}
+  .tag{display:inline-block;font-size:11.5px;border-radius:6px;padding:1px 7px;margin-right:5px;}
+  .t-teal{background:var(--teal-bg);color:var(--teal);}
+  .t-blue{background:var(--blue-bg);color:var(--blue);}
+  .t-orange{background:var(--orange-bg);color:var(--orange);}
+  .t-purple{background:var(--purple-bg);color:var(--purple);}
+
+  /* 案例盒 */
+  .case{background:#fffdf5;border:1px dashed #e8d9a8;border-radius:12px;padding:14px 16px;font-size:14px;margin:12px 0 0;}
+  .case .label{font-weight:700;color:var(--orange);font-size:13px;display:block;margin-bottom:6px;}
+  .case .say{background:#fff;border:1px solid #efe6c8;border-radius:10px;padding:10px 12px;margin:8px 0 0;font-size:13.5px;line-height:1.85;}
+  .case .say span.talk{color:var(--teal);font-weight:700;}
+
+  /* 误区 */
+  .wrong td:first-child{color:var(--red);font-weight:700;width:38%;}
+
+  /* 行动清单 */
+  .check{list-style:none;margin:0;padding:0;}
+  .check li{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:11px;margin-bottom:8px;font-size:14px;background:#fff;}
+  .check li .box{flex:0 0 18px;height:18px;border:2px solid #c9cdd4;border-radius:5px;margin-top:3px;}
+  .check li b{color:var(--teal);}
+
+  /* 自检 */
+  .selfcheck{background:var(--blue-bg);border-radius:12px;padding:14px 16px;font-size:14px;}
+  .selfcheck ol{margin:0;padding-left:20px;}
+
+  /* 明日预告 */
+  .next{background:#f7f8fa;border:1px solid var(--line);border-radius:12px;padding:13px 16px;font-size:14px;}
+  .next b{color:var(--purple);}
+
+  footer{margin-top:26px;color:var(--sub);font-size:12.5px;text-align:center;line-height:1.9;}
+
+  @media (max-width:640px){
+    header.masthead h1{font-size:21px;}
+    .method-name{font-size:24px;}
+    .why{grid-template-columns:1fr;}
+    section.card{padding:17px 15px;border-radius:14px;}
+  }
+  @media print{
+    body{background:#fff;}
+    .wrap{max-width:none;padding:0;}
+    section.card{border:none;border-bottom:1px solid var(--line);border-radius:0;page-break-inside:avoid;}
+    header.masthead{background:#0b3b39 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <div class="kicker">每日学习方法 · 第 1 期</div>
+  <h1>费曼学习法：把知识点讲到“初一学生也能听懂”</h1>
+  <p class="en">The Feynman Technique — Learn by teaching it plainly</p>
+  <p class="meta"><span>2026 年 12 月 29 日（周二）</span><span>适用：高中思想政治</span><span>每日 8:00 更新</span></p>
+</header>
+
+<div class="note">
+  <strong>本期导读：</strong>每天 8:00 更新一个经典学习方法，说清它<strong>从哪来</strong>（理论与实证依据）、<strong>怎么用</strong>（可操作流程），以及它在<strong>高中政治</strong>这类“背得多、答得活”的学科里最省力的用法。今天这一招，专治“书背得很熟，题目一考就分不清”。
+</div>
+
+<!-- 一、今日方法 -->
+<section class="card">
+  <div class="method-name">费曼学习法 · <em>讲白法</em></div>
+  <p class="method-tagline">用“教会别人”倒逼自己真正理解：讲不清的地方，就是你还没学会的地方。</p>
+  <div class="pills">
+    <span class="pill hl">每日 20–25 分钟</span>
+    <span class="pill">输出驱动</span>
+    <span class="pill">概念辨析</span>
+    <span class="pill">主观题讲题</span>
+    <span class="pill">零成本 · 只需一张纸</span>
+  </div>
+</section>
+
+<!-- 二、理论来源 -->
+<section class="card">
+  <h2><span class="num">01</span>理论来源：它不是一个“网传技巧”，背后有三层依据</h2>
+
+  <div class="scholar">
+    <div class="avatar">费</div>
+    <div>
+      <div class="who">理查德·费曼 Richard Feynman（1918—1988）</div>
+      <div class="when">美国理论物理学家，1965 年诺贝尔物理学奖得主；加州理工学院教授</div>
+      <p>他在《费曼物理学讲义》与大量教学演讲中反复强调一个标准：<strong>如果你不能用简单的语言把一个概念讲给初学者听，说明你并没有真正理解它。</strong>他反对“记住术语就算学会”，主张回到概念本身、用日常语言重建逻辑。后人把这种“以教代学、以讲代懂”的做法整理成一套固定流程，称为“费曼技巧”（Feynman Technique）。</p>
+    </div>
+  </div>
+
+  <h3>被认知心理学验证的三个机制</h3>
+  <div class="why">
+    <div><b>① 生成效应</b>自己产出（说、写、画）的信息，记忆效果明显优于被动重读。被动阅读只带来“熟悉感”，产出才带来“可提取性”。</div>
+    <div><b>② 自我解释效应</b>学习时对材料作“为什么是这样”的解释性说明，能显著提升理解深度与迁移能力——这正是“讲白”在做的事。</div>
+    <div><b>③ 元认知暴露</b>讲的过程会自动暴露“以为懂、其实糊”的断点，让复习从“全书重读”变成“只补漏洞”，效率成倍提升。</div>
+  </div>
+
+  <p class="cite">
+    参考：Slamecka &amp; Graf（1978）提出“生成效应”；Chi 等（1994）关于“自我解释”促进理解的实验研究；费曼的教学主张见《费曼物理学讲义》及公开演讲记录。常见网文引用的“学习金字塔留存率百分比”源自美国国家训练实验室（NTL）的培训资料，属经验性归纳而非严格实验结果，<strong>引用时不宜当作精确数据</strong>——本页只取其“教别人优于听讲”的方向性结论。
+  </p>
+</section>
+
+<!-- 三、操作流程 -->
+<section class="card">
+  <h2><span class="num">02</span>四步操作：25 分钟走完一轮</h2>
+  <ol class="steps">
+    <li>
+      <b>选点：只挑一个“能考”的点</b><span class="time">约 5 分钟</span>
+      <span class="how">从今天政治课的内容里，挑<strong>一个</strong>知识点或<strong>一道</strong>主观题的参考答案。判断标准：它是考试里会单独设问、或会作为答案要点的内容。不要贪多，一天一个就够。</span>
+      <span class="out">产出：纸条上写下一句话——“今天我要讲清：______”</span>
+    </li>
+    <li>
+      <b>讲白：合上书，讲给“完全不懂的人”听</b><span class="time">约 10 分钟</span>
+      <span class="how">合上课本和笔记，用大白话把这个点讲出来（可以讲给同桌、家长、空椅子，或对着手机录音）。三条硬规矩：<strong>不许念课本原句</strong>；<strong>必须举一个真实例子</strong>（最好是本地或时政里的）；<strong>必须讲出“为什么”</strong>，不能只说“是什么”。</span>
+      <span class="out">产出：一段 2–3 分钟的口头讲解（或一张白纸板书）</span>
+    </li>
+    <li>
+      <b>找漏：卡壳的地方就是漏洞</b><span class="time">约 5 分钟</span>
+      <span class="how">回看刚才的讲解：哪里含糊过去了？哪里“因为……所以……”接不上？哪里只能背原句、说不成自己的话？把这些点记成“漏洞清单”，<strong>最多 3 条</strong>，然后回教材、笔记或问老师补齐。</span>
+      <span class="out">产出：漏洞清单（3 条以内，写在纸条背面）</span>
+    </li>
+    <li>
+      <b>补讲：只讲漏洞，再落成一句模板</b><span class="time">约 5 分钟</span>
+      <span class="how">针对漏洞重讲一遍，力求比第一遍更短、更顺。最后用<strong>一句话</strong>把这个点写成“答题模板”或“辨析口诀”，抄进错题本/政治笔记的固定位置。</span>
+      <span class="out">产出：一句话模板 + 一次完整闭环，可长期复用</span>
+    </li>
+  </ol>
+</section>
+
+<!-- 四、政治学科运用 -->
+<section class="card">
+  <h2><span class="num">03</span>在高中政治里怎么用：四个高频场景</h2>
+  <p class="small muted">政治学科的难点不在“记不住”，而在“背得出却分不清、答不全”。费曼法恰好打在两个要害上：<strong>概念边界</strong>与<strong>答题逻辑</strong>。</p>
+
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>场景</th><th>讲什么</th><th>怎么讲（政治专用要求）</th><th>讲不出说明什么</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="k"><span class="tag t-teal">辨析</span>易混概念</td>
+        <td>人民代表大会 / 人民代表大会制度；我国基本经济制度的三项内容；公民权利与政府权力……</td>
+        <td>用“一个生活场景 + 一个反例”讲清两者的边界：先说它管什么，再说它不管什么。</td>
+        <td>只是记住了词，没有建立概念边界，选择题必错。</td>
+      </tr>
+      <tr>
+        <td class="k"><span class="tag t-blue">讲题</span>主观题</td>
+        <td>一道高考真题的参考答案</td>
+        <td>把自己当老师，讲“这一步为什么得分”：设问要求什么 →材料哪句话对应 → 调用哪个原理 → 怎么落到结论。四步都要讲出声。</td>
+        <td>你只是在抄答案，没有掌握“材料—原理”的对应规则。</td>
+      </tr>
+      <tr>
+        <td class="k"><span class="tag t-purple">哲学</span>原理+方法论</td>
+        <td>矛盾的普遍性与特殊性、量变与质变、实践与认识……</td>
+        <td>强制“成对讲”：讲原理必须同时讲方法论，讲方法论必须回指原理。二者缺一，等于没讲。</td>
+        <td>哲学题最常见的失分点：原理背得出，方法论写不出。</td>
+      </tr>
+      <tr>
+        <td class="k"><span class="tag t-orange">时政</span>材料迁移</td>
+        <td>当天时政简报里的一条新闻</td>
+        <td>限时 3 分钟讲：“这条材料能扣住哪 2–3 个知识点？如果出题，会怎么问？”</td>
+        <td>知识与材料是两张皮，一遇新情境就无从下手。</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="case">
+    <span class="label">示范：把“矛盾的普遍性与特殊性”讲白（约 90 秒）</span>
+    <div class="say">
+      <span class="talk">“</span>你看，每个班都有班规，这就是<strong>普遍性</strong>——凡事都有共同的一面；但一班的班规和一班的班规不一样，有的严有的松，这就是<strong>特殊性</strong>——共同的东西总是通过各不相同的样子表现出来。<br>
+      所以做题时看到“各地做法不同、但都围绕同一件事”，就要想到：<strong>普遍性寓于特殊性之中，特殊性也离不开普遍性</strong>。答题就先写原理，再写方法论——“坚持共性与个性具体的历史的统一”，最后落到材料里那个“共同目标 + 各自做法”。<span class="talk">”</span>
+    </div>
+    <p class="tiny muted" style="margin:10px 0 0">讲完自问一句：我刚才有没有说清“为什么不能只有普遍性”？说不清，就是漏洞，回去补。</p>
+  </div>
+
+  <h3>排进日常：一周怎么安排</h3>
+  <ul class="small">
+    <li><strong>每天 20–25 分钟</strong>：一个知识点或一道题，晚自习前、课间、睡前都行。</li>
+    <li><strong>每周 1 次“大概念”</strong>：周末用 30 分钟讲透一个单元主线（如“我国的经济制度如何支撑高质量发展”）。</li>
+    <li><strong>每月复盘</strong>：翻一遍“一句话模板”，只挑讲不顺的 3 条重讲，其余归档。</li>
+  </ul>
+  <p class="small" style="margin-bottom:0"><strong>数量参考：</strong>一周 5 次、每次 1 个点，一个月约 20 个核心概念——足以覆盖必修模块的主要考点，而总投入不到 9 小时。</p>
+</section>
+
+<!-- 五、常见误区 -->
+<section class="card">
+  <h2><span class="num">04</span>四个让方法失效的走偏方式</h2>
+  <div class="table-scroll">
+  <table class="wrong">
+    <thead><tr><th>错误做法</th><th>为什么失效</th><th>改成</th></tr></thead>
+    <tbody>
+      <tr><td>把“再读一遍”当成讲白</td><td>重读只带来熟悉感，不产生生成效应，考场仍提取不出</td><td>合上书，出声讲，讲给自己听也行</td></tr>
+      <tr><td>讲给已经很懂的同学听</td><td>对方会自动替你补逻辑，你的漏洞不会被暴露</td><td>讲给不懂的人，或对着录音讲</td></tr>
+      <tr><td>背课本原句“讲”一遍</td><td>这是复述，不是解释；概念边界仍是糊的</td><td>禁止原句，必须换成自己的话＋一个例子</td></tr>
+      <tr><td>讲完就结束，不记漏洞</td><td>漏洞没落到纸上，下次复习又从零开始</td><td>当场写“漏洞清单”，并落一句模板</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- 六、今日行动 -->
+<section class="card">
+  <h2><span class="num">05</span>今天的 20 分钟行动清单</h2>
+  <ul class="check">
+    <li><span class="box"></span><span><b>第 1 步</b>　从今天政治课/作业里圈定 1 个知识点或 1 道主观题。</span></li>
+    <li><span class="box"></span><span><b>第 2 步</b>　合上书，用大白话讲 2–3 分钟，必须举一个真实例子。</span></li>
+    <li><span class="box"></span><span><b>第 3 步</b>　写下不超过 3 条“漏洞清单”，回教材补齐。</span></li>
+    <li><span class="box"></span><span><b>第 4 步</b>　重讲一遍，并写下一句可复用的答题模板。</span></li>
+    <li><span class="box"></span><span><b>加分项</b>　在班级打卡墙报个到，明天换一个点继续。</span></li>
+  </ul>
+
+  <div class="selfcheck" style="margin-top:14px">
+    <strong>讲完自检三问（有一问答“否”，就说明还没学会）：</strong>
+    <ol>
+      <li>我不看课本，能用一句话说清它“是什么、为什么、怎么用”吗？</li>
+      <li>我能举出一个<strong>课本以外</strong>的例子吗？</li>
+      <li>如果有人追问“那它和××有什么区别”，我能当场答上来吗？</li>
+    </ol>
+  </div>
+</section>
+
+<section class="card" style="padding:16px 20px">
+  <div class="next"><b>明日预告（第 2 期）：</b>艾宾浩斯遗忘曲线与“间隔重复”——为什么你周一背的政治，周五就忘了一半；附一张政治背诵的复习时间表。</div>
+</section>
+
+<footer>
+  每日学习方法 · 学生端“学习方法”页 · 每天 8:00 自动更新，只保留当日一期<br>
+  内容依据公开出版的教学与认知心理学文献整理；数据与方法细节以原始文献为准
+</footer>
+
+</div>
+</body>
+</html>
