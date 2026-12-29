@@ -1,0 +1,36 @@
+{
+  "page": "xuexi/latest.html",
+  "scheme": "每天 8:00 覆盖更新，只保留当日一期，不归档",
+  "issue": 1,
+  "last_updated": "2026-12-29",
+  "delivered": [
+    {"issue": 1, "date": "2026-12-29", "id": "feynman", "title": "费曼学习法（讲白法）"}
+  ],
+  "queue": [
+    {"id": "ebbinghaus", "title": "艾宾浩斯遗忘曲线与间隔重复"},
+    {"id": "cornell", "title": "康奈尔笔记法"},
+    {"id": "sq3r", "title": "SQ3R 阅读法"},
+    {"id": "mindmap", "title": "思维导图（放射性思维）"},
+    {"id": "retrieval", "title": "提取练习（测验效应）"},
+    {"id": "deliberate", "title": "刻意练习"},
+    {"id": "interleaving", "title": "交错练习"},
+    {"id": "elaborative", "title": "精细加工提问（自我解释）"},
+    {"id": "pomodoro", "title": "番茄工作法"},
+    {"id": "zettelkasten", "title": "卡片盒笔记法"},
+    {"id": "errorbook", "title": "错题本三栏法"},
+    {"id": "outline", "title": "大纲法（层级结构笔记）"},
+    {"id": "dual-coding", "title": "双重编码（图文并用）"},
+    {"id": "chunking", "title": "组块化记忆"},
+    {"id": "feynman-write", "title": "写作式复述（一分钟作文法）"},
+    {"id": "socratic", "title": "苏格拉底式追问"},
+    {"id": "peer-teach", "title": "同伴互教（Peer Teaching）"},
+    {"id": "spaced-test", "title": "间隔测验（每周小测）"},
+    {"id": "concept-map", "title": "概念图（Novak）"},
+    {"id": "goal-setting", "title": "目标设定与执行意图（WOOP）"},
+    {"id": "metacognition", "title": "元认知监控（计划—监控—反思）"},
+    {"id": "pq4r", "title": "PQ4R 学习法"},
+    {"id": "exam-review", "title": "真题复盘法"},
+    {"id": "graphic-organizer", "title": "比较表 / 图形组织者"},
+    {"id": "sleep-consolidation", "title": "睡眠与记忆巩固"}
+  ]
+}
