@@ -1,16 +1,16 @@
 {
   "page": "xuexi/latest.html",
   "scheme": "每天 8:00 覆盖更新，只保留当日一期，不归档",
-  "issue": 4,
-  "last_updated": "2027-01-01",
+  "issue": 5,
+  "last_updated": "2027-01-02",
   "delivered": [
     {"issue": 1, "date": "2026-12-29", "id": "feynman", "title": "费曼学习法（讲白法）"},
     {"issue": 2, "date": "2026-12-30", "id": "ebbinghaus", "title": "艾宾浩斯遗忘曲线与间隔重复"},
     {"issue": 3, "date": "2026-12-31", "id": "cornell", "title": "康奈尔笔记法"},
-    {"issue": 4, "date": "2027-01-01", "id": "sq3r", "title": "SQ3R 阅读法"}
+    {"issue": 4, "date": "2027-01-01", "id": "sq3r", "title": "SQ3R 阅读法"},
+    {"issue": 5, "date": "2027-01-02", "id": "mindmap", "title": "思维导图（放射性思维）"}
   ],
   "queue": [
-    {"id": "mindmap", "title": "思维导图（放射性思维）"},
     {"id": "retrieval", "title": "提取练习（测验效应）"},
     {"id": "deliberate", "title": "刻意练习"},
     {"id": "interleaving", "title": "交错练习"},
